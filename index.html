@@ -1,0 +1,3111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2026 네트워킹 파티 &lt;응답하라 더 누림&gt; 초대장</title>
+  <link rel="icon" type="image/png" href="nurion_head.png">
+  <link rel="apple-touch-icon" href="nurion_head.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2026 네트워킹 파티 &lt;응답하라 더 누림&gt; 초대장">
+  <meta property="og:description" content="2026. 12. 16.(수) 16:00~21:00 ｜ 광주시 청년지원센터 더 누림 플랫폼">
+  <meta property="og:image" content="https://ch0rong.github.io/2026-thenurim-party-guest/og_thumb.png">
+  <meta property="og:url" content="https://ch0rong.github.io/2026-thenurim-party-guest/">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 싸이월드 감성 모눈종이 격자 배경 */
+    body {
+      background-color: #a8d5e5;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+      background-size: 20px 20px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 16px;
+      position: relative;
+    }
+
+    /* 1. 편지봉투 화면 */
+    #envelope-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      cursor: pointer;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .cy-note-badge {
+      background: #ffffff;
+      border: 2px solid #5c9ead;
+      color: #2b5968;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 280px;
+      height: 186px;
+      background-color: #7ebdc2;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 12px 28px rgba(43, 89, 104, 0.25);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 2px solid #ffffff;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 138px solid transparent;
+      border-right: 138px solid transparent;
+      border-top: 100px solid #a8dadc;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 3;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 138px solid #f1faee;
+      border-right: 138px solid #f1faee;
+      border-bottom: 96px solid #ffffff;
+      border-top: 86px solid transparent;
+      border-radius: 0 0 10px 10px;
+      z-index: 2;
+    }
+
+    .letter-preview {
+      position: absolute;
+      bottom: 10px;
+      width: 244px;
+      height: 158px;
+      background: #fffdf7;
+      border: 1px dashed #ff7b00;
+      border-radius: 8px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.7s ease 0.3s;
+      z-index: 1;
+    }
+
+    .letter-preview h3 {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #ff7b00;
+      margin-bottom: 6px;
+    }
+
+    .letter-preview p {
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #333;
+      font-weight: 700;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 72px;
+      width: 50px;
+      height: 50px;
+      background-color: #fff9db;
+      border: 2.5px solid #ff7b00;
+      border-radius: 50%;
+      z-index: 4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(255, 123, 0, 0.35);
+      transition: opacity 0.3s ease;
+    }
+
+    .wax-seal img {
+      width: 210%;
+      height: 210%;
+      object-fit: cover;
+      transform: translate(-1px, -16px);
+      display: block;
+    }
+
+    .tap-guide {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 6px 16px;
+      border-radius: 20px;
+      color: #2b5968;
+      font-size: 13.5px;
+      font-weight: 700;
+      animation: pulse 1.5s infinite;
+      text-align: center;
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+    }
+    .envelope-wrapper.open .letter-preview {
+      transform: translateY(-82px);
+    }
+
+    /* 2. 메인 초대장 전체 래퍼 */
+    #invitation-wrapper {
+      display: none;
+      width: 100%;
+      max-width: 430px;
+      margin: 112px auto 24px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #invitation-wrapper.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 싸이월드 미니홈피 외곽 스킨 프레임 */
+    #invitation-card {
+      width: 100%;
+      background: #e3f2f7;
+      border: 9px solid #96b7c4;
+      border-radius: 22px;
+      padding: 8px;
+      box-shadow: 0 15px 35px rgba(43, 89, 104, 0.25);
+      position: relative;
+    }
+
+    /* 상단 테두리를 잡고 있는 누리온 */
+    .nurion-hanging {
+      position: absolute;
+      top: -110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: auto;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* 점선 속지 프레임 */
+    .cy-inner-frame {
+      background: #ffffff;
+      border: 1.5px dashed #8abec9;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    /* 싸이월드 상단 상태바 */
+    .cy-topbar {
+      background: #f4fafc;
+      border-bottom: 1px dashed #b8dce4;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #4a6b75;
+    }
+    .cy-today {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cy-today span {
+      color: #ff5e00;
+      font-weight: 700;
+    }
+    .cy-bgm {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex: 0 1 178px;
+      background: #ffffff;
+      border: 1px solid #b5d8e0;
+      padding: 3px 4px 3px 8px;
+      border-radius: 14px;
+      font-size: 11px;
+      color: #3a606e;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .cy-bgm.playing {
+      border-color: #88c2d0;
+      box-shadow: 0 1px 4px rgba(92, 158, 173, 0.14);
+    }
+    .cy-bgm.muted {
+      background: #f0f5f7;
+      border-color: #d0dfe4;
+      color: #8aa0a8;
+    }
+    .bgm-note {
+      flex-shrink: 0;
+      font-size: 11px;
+      line-height: 1;
+      display: inline-block;
+      transition: opacity 0.2s ease;
+    }
+    .cy-bgm.playing .bgm-note {
+      animation: bgmNoteBounce 1.4s ease-in-out infinite;
+    }
+    .cy-bgm.muted .bgm-note {
+      opacity: 0.5;
+      filter: grayscale(0.6);
+    }
+    .bgm-marquee {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    .bgm-marquee-track {
+      display: inline-flex;
+      width: max-content;
+      animation: bgmMarquee 9s linear infinite;
+      animation-play-state: paused;
+      will-change: transform;
+    }
+    .bgm-marquee-track span {
+      padding-right: 28px;
+      display: inline-block;
+    }
+    .cy-bgm.playing .bgm-marquee-track {
+      animation-play-state: running;
+    }
+    .bgm-mute-btn {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: #e6f4f8;
+      color: #2b6b7d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+    .bgm-mute-btn:active {
+      transform: scale(0.9);
+    }
+    .cy-bgm.muted .bgm-mute-btn {
+      background: #e2eaed;
+      color: #7d9299;
+    }
+    .bgm-mute-btn svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+    .bgm-mute-btn .icon-sound-off {
+      display: none;
+    }
+    .cy-bgm.muted .bgm-mute-btn .icon-sound-on {
+      display: none;
+    }
+    .cy-bgm.muted .bgm-mute-btn .icon-sound-off {
+      display: block;
+    }
+
+    /* 상단 헤더 배너 */
+    .card-header {
+      background: linear-gradient(180deg, #ebf7fa 0%, #ffffff 100%);
+      color: #2b4c59;
+      padding: 24px 18px 20px;
+      text-align: center;
+      border-bottom: 1px dashed #d0e7ed;
+    }
+
+    .badge {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 8px;
+      background: #ff7b00;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .card-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      color: #1d3557;
+      letter-spacing: -0.5px;
+      word-break: keep-all;
+    }
+
+    .card-header p {
+      font-size: 13px;
+      color: #5c7a84;
+      word-break: keep-all;
+    }
+
+    /* 본문 영역 */
+    .card-body {
+      padding: 20px 18px 16px;
+      color: #333333;
+    }
+
+    .greeting {
+      font-size: 13.5px;
+      line-height: 1.7;
+      letter-spacing: -0.03em;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      color: #444444;
+      margin-bottom: 18px;
+      word-break: keep-all;
+      background: #fffdf9;
+      padding: 14px 12px;
+      border-radius: 12px;
+      border: 1px solid #f2ece1;
+    }
+
+    .greeting-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .greeting.allow-wrap .greeting-line {
+      white-space: normal;
+    }
+
+    .greeting-gap {
+      height: 1.2em;
+    }
+
+    /* 파티 가이드북 & 부스 안내지도 2열 버튼 그리드 */
+    .sub-menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .btn-sub-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 12px 8px;
+      background: #f4fafc;
+      border: 1.5px solid #72a9b8;
+      color: #235363;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+      word-break: keep-all;
+    }
+    .btn-sub-menu span.icon {
+      font-size: 18px;
+    }
+    .btn-sub-menu:active {
+      transform: scale(0.97);
+      background: #dff0f5;
+    }
+
+    /* 정보 박스 */
+    .info-section {
+      background: #f9fcfd;
+      border-radius: 14px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      border: 1px dashed #9ec6d1;
+    }
+
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #235363;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .section-title-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-mini-link {
+      background: #e8f4f8;
+      border: 1px solid #b5d8e0;
+      color: #2b6375;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .section-mini-link:active {
+      transform: scale(0.95);
+      background: #d7ebf2;
+    }
+
+    .info-item {
+      display: flex;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .info-item:last-child {
+      margin-bottom: 0;
+    }
+    .info-label {
+      font-weight: 700;
+      color: #5c8591;
+      width: 44px;
+      flex-shrink: 0;
+    }
+    .info-value {
+      color: #222222;
+      font-weight: 500;
+      word-break: keep-all;
+    }
+
+    /* 타임테이블 */
+    .timeline-item {
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 12px;
+      border-left: 2.5px solid #ff7b00;
+    }
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+    .time-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff7b00;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+    .time-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #2b2d42;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .btn-qr-accent {
+      background: #1f5c6e;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(31, 92, 110, 0.22);
+    }
+
+    .btn-badge-must {
+      font-size: 10.5px;
+      font-weight: 800;
+      background: #ffe066;
+      color: #1d3557;
+      padding: 2px 7px;
+      border-radius: 10px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* 하단 링크 버튼 영역 */
+    .link-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: center;
+      word-break: keep-all;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-link:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: #ff7b00;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(255, 123, 0, 0.25);
+    }
+
+    .btn-secondary {
+      background: #e8f3f6;
+      color: #235363;
+      border: 1px solid #b8dce4;
+    }
+
+    /* 하단 푸터 */
+    .card-footer {
+      text-align: center;
+      padding: 14px 18px 20px;
+      font-size: 10.5px;
+      color: #5c7a84;
+      line-height: 1.6;
+      word-break: keep-all;
+      border-top: 1px dashed #d0e7ed;
+      background: #f9fcfd;
+    }
+
+    .footer-thanks {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #235363;
+    }
+
+    /* 초대장 레이아웃 외부 하단 센터 로고 */
+    .outside-logo-wrap {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .center-logo {
+      max-height: 24px;
+      max-width: 130px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* 3. 공통 팝업 모달 */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 28, 36, 0.88);
+      z-index: 1000;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-header {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      word-break: keep-all;
+    }
+    .btn-close {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 가이드북 슬라이더 */
+    .slider-container {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 4 / 5;
+      max-height: 70vh;
+      background: #1a242b;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .slider-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    .nav-prev { left: 10px; }
+    .nav-next { right: 10px; }
+
+    .modal-counter {
+      margin-top: 12px;
+      color: #e2e8f0;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 14px;
+      border-radius: 20px;
+    }
+
+    .modal-return-pill {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .modal-return-pill:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* =========================================
+       🎨 2026 파스텔 톤 CSS 부스 안내지도 스타일
+       ========================================= */
+    .css-map-card {
+      width: 100%;
+      max-width: 420px;
+      background: #fdfbf7;
+      border: 3px solid #9abec7;
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      max-height: 85vh;
+      max-height: 85dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .map-legend {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #546970;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .dot-booth { background: #fde2e4; border: 1.5px solid #e8a5ab; }
+    .dot-meal  { background: #d8eff7; border: 1.5px solid #8ec6db; }
+    .dot-info  { background: #e2ece9; border: 1.5px solid #95b8ad; }
+
+    .floor-plan {
+      background: #f4f6f7;
+      border: 2px solid #b5cdd4;
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fp-top-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1.55fr 0.95fr;
+      gap: 7px;
+      align-items: stretch;
+    }
+
+    .zone-irum {
+      background: #fff3f4;
+      border: 2px solid #e8a5ab;
+      border-radius: 11px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .zone-title-pink {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #9c4a52;
+      margin: 5px 0;
+    }
+    .irum-booths {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .booth-chip {
+      background: #fde2e4;
+      border: 1.5px solid #e8a5ab;
+      border-radius: 7px;
+      padding: 5px 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #5e2c31;
+      text-align: center;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+      word-break: keep-all;
+    }
+    .booth-chip:active, .booth-chip.selected {
+      transform: scale(0.96);
+      background: #f9c5ca;
+      border-color: #c25964;
+    }
+
+    .zone-core-split {
+      background: #f4f6f7;
+      border: 1.5px dashed #c4d3d9;
+      border-radius: 11px;
+      padding: 5px;
+      display: grid;
+      grid-template-columns: 1fr 12px 1.1fr;
+      align-items: stretch;
+      position: relative;
+    }
+
+    .core-left-elev {
+      background: #ffffff;
+      border: 1.5px solid #c9d7dd;
+      border-radius: 8px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+    .elev-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .elev-unit {
+      background: #f0f4f7;
+      border: 1px solid #cbd7de;
+      border-radius: 4px;
+      padding: 2px 0;
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #4f6670;
+    }
+
+    .core-hallway {
+      width: 100%;
+    }
+
+    .core-right-restroom {
+      background: #ffffff;
+      border: 1.5px solid #c9d7dd;
+      border-radius: 8px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+    .core-right-restroom::before {
+      content: '';
+      position: absolute;
+      left: -3px;
+      top: 10px;
+      width: 4px;
+      height: 16px;
+      background: #f4f6f7;
+    }
+    .restroom-box {
+      width: 100%;
+      background: #eef3f8;
+      border: 1px solid #c6d4e3;
+      border-radius: 6px;
+      padding: 6px 2px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #485b70;
+      line-height: 1.3;
+    }
+
+    .exit-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      background: #e6f4ec;
+      color: #2d754e;
+      border: 1px solid #a3d4b8;
+      padding: 2px 4px;
+      border-radius: 5px;
+      font-size: 9px;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .zone-top-right {
+      background: #ffffff;
+      border: 1.5px solid #c9d7dd;
+      border-radius: 10px;
+    }
+
+    .fp-lower-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.65fr 0.95fr;
+      column-gap: 7px;
+      row-gap: 6px;
+      align-items: stretch;
+    }
+
+    .zone-left-block {
+      grid-column: 1;
+      grid-row: 1 / 4;
+      background: #ffffff;
+      border: 1.5px solid #c9d7dd;
+      border-radius: 11px;
+      min-height: 165px;
+    }
+
+    .atrium-void {
+      grid-column: 2;
+      grid-row: 1;
+      min-height: 82px;
+      margin-bottom: 2px;
+      background: #e9eef0;
+      border: 1.5px solid #c2cfd4;
+      border-radius: 11px;
+      box-shadow: inset 0 3px 8px rgba(60, 85, 95, 0.08);
+    }
+
+    .zone-right-upper {
+      grid-column: 3;
+      grid-row: 1;
+      margin-bottom: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bottom-booths-grid {
+      grid-column: 2;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 4px;
+    }
+
+    .zone-meal {
+      background: #d8eff7;
+      border: 2px solid #8ec6db;
+      border-radius: 8px;
+      padding: 8px 2px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #24576b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+      word-break: keep-all;
+    }
+    .zone-meal:active, .zone-meal.selected {
+      transform: scale(0.96);
+      background: #bce2f0;
+      border-color: #4692b0;
+    }
+
+    .booth-program-bottom {
+      background: #fde2e4;
+      border: 2px solid #e8a5ab;
+      border-radius: 8px;
+      padding: 8px 2px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #5e2c31;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+      word-break: keep-all;
+    }
+    .booth-program-bottom:active, .booth-program-bottom.selected {
+      transform: scale(0.96);
+      background: #f9c5ca;
+      border-color: #c25964;
+    }
+
+    .lounge-box {
+      grid-column: 2 / 4;
+      grid-row: 3;
+      background: #fef9e7;
+      border: 2px solid #eed284;
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .lounge-sub {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #b58428;
+      margin-bottom: 2px;
+    }
+    .lounge-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #4a3b22;
+      word-break: keep-all;
+    }
+
+    .booth-baking {
+      background: #fde2e4;
+      border: 2px solid #e8a5ab;
+      border-radius: 8px;
+      padding: 5px 3px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #5e2c31;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+      word-break: keep-all;
+    }
+    .booth-baking:active, .booth-baking.selected {
+      transform: scale(0.96);
+      background: #f9c5ca;
+      border-color: #c25964;
+    }
+    .right-facility-mini {
+      background: #ffffff;
+      border: 1px solid #c9d7dd;
+      border-radius: 7px;
+      padding: 3px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 9px;
+      line-height: 1.15;
+      color: #4f6670;
+      font-weight: 700;
+    }
+    .booth-info {
+      grid-column: 3;
+      grid-row: 2;
+      background: #e2ece9;
+      border: 2px solid #95b8ad;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #2b5447;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+    .booth-info:active, .booth-info.selected {
+      transform: scale(0.96);
+      background: #cbe0da;
+      border-color: #5d8c7d;
+    }
+
+    .booth-detail-box {
+      margin-top: 10px;
+      background: #f2f7f9;
+      border: 1.5px dashed #9abec7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .detail-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #234552;
+      margin-bottom: 3px;
+    }
+    .detail-desc {
+      font-size: 12px;
+      color: #546970;
+      line-height: 1.5;
+      word-break: keep-all;
+      white-space: pre-line;
+    }
+
+    .map-modal-actions {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .map-guide-shortcut {
+      width: 100%;
+      padding: 9px 8px;
+      border-radius: 10px;
+      border: 1px solid #ffd2a8;
+      background: #fff6ed;
+      color: #c95800;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      word-break: keep-all;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .map-guide-shortcut:active {
+      transform: scale(0.97);
+      background: #ffebd6;
+    }
+    .map-guide-shortcut.qr-shortcut {
+      border-color: #a9d0db;
+      background: #edf7fa;
+      color: #1d5769;
+    }
+    .map-guide-shortcut.qr-shortcut:active {
+      background: #dcf0f6;
+    }
+
+    .map-return-btn {
+      margin-top: 8px;
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: none;
+      background: #235363;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .map-return-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* =========================================
+       📋 참가자 상세 안내(부스 운영·QR 이용) 모달 스타일
+       ========================================= */
+    .guide-card {
+      width: 100%;
+      max-width: 420px;
+      background: #e3f2f7;
+      border: 6px solid #96b7c4;
+      border-radius: 20px;
+      padding: 7px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      max-height: 85vh;
+      max-height: 85dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .guide-shell {
+      background: #ffffff;
+      border: 1.5px dashed #8abec9;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* 상단 메인 2탭 스위처 */
+    .guide-main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 10px 12px 9px;
+      background: #f4fafc;
+      border-bottom: 1px dashed #b8dce4;
+      flex-shrink: 0;
+    }
+
+    .guide-main-tab {
+      min-height: 40px;
+      padding: 8px 6px;
+      border-radius: 11px;
+      border: 1.5px solid #b8dce4;
+      background: #ffffff;
+      color: #365f6d;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      word-break: keep-all;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+    .guide-main-tab:active {
+      transform: scale(0.97);
+    }
+    .guide-main-tab.active {
+      background: #ff7b00;
+      border-color: #ff7b00;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(255, 123, 0, 0.24);
+    }
+    .guide-main-tab.qr-tab.active {
+      background: #1f5c6e;
+      border-color: #1f5c6e;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(31, 92, 110, 0.24);
+    }
+
+    .guide-inner {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 14px 16px;
+      scroll-behavior: smooth;
+    }
+
+    .guide-tab-panel {
+      display: none;
+    }
+    .guide-tab-panel.active {
+      display: block;
+    }
+
+    /* 부스 탭 내 섹션 빠른 이동 필 */
+    .guide-quick-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: -12px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 8px 0 9px;
+      margin-top: -8px;
+      z-index: 5;
+      border-bottom: 1px dashed #d3e7ed;
+    }
+
+    .guide-nav-pill {
+      padding: 6px 2px;
+      border-radius: 9px;
+      border: 1px solid #b8dce4;
+      background: #f4fafc;
+      color: #235363;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .guide-nav-pill:active {
+      transform: scale(0.96);
+    }
+    .guide-nav-pill.active {
+      background: #fff1e4;
+      border-color: #ff9c42;
+      color: #c95800;
+    }
+
+    .guide-section {
+      margin-bottom: 16px;
+      scroll-margin-top: 52px;
+    }
+    .guide-section:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    .guide-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .guide-section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1d3557;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      word-break: keep-all;
+    }
+
+    .guide-section-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5c7a84;
+      background: #eef6f9;
+      padding: 2px 8px;
+      border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 목록형 부스 아코디언 */
+    .booth-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .booth-acc-item {
+      background: #f9fcfd;
+      border: 1.5px solid #cfe4eb;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .booth-acc-item[open] {
+      background: #ffffff;
+      border-color: #ff9c42;
+      box-shadow: 0 3px 10px rgba(255, 123, 0, 0.1);
+    }
+
+    .booth-acc-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .booth-acc-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .booth-acc-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1d3557;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .booth-acc-loc {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4f7885;
+      margin-left: 2px;
+    }
+
+    .booth-acc-arrow {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e7f4f8;
+      color: #266073;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .booth-acc-item[open] .booth-acc-arrow {
+      transform: rotate(180deg);
+      background: #fff0e0;
+      color: #d95b00;
+    }
+
+    .booth-acc-body {
+      padding: 10px 12px 12px;
+      border-top: 1px dashed #dcebf0;
+      background: #fcfefe;
+    }
+
+    .booth-kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .booth-kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #dfeef3;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    .booth-kv-key {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #587580;
+      flex-shrink: 0;
+    }
+
+    .booth-kv-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1d3557;
+      text-align: right;
+      word-break: keep-all;
+    }
+
+    .booth-inline-warn {
+      margin-top: 7px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: #fff5eb;
+      border: 1px solid #f7c797;
+      color: #a63d00;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .tt-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #dfeef3;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    .tt-row.break-row {
+      background: #f5f7f8;
+      border-style: dashed;
+      border-color: #c8d6dc;
+    }
+
+    .tt-row-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .tt-label {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #e6f4f8;
+      color: #235363;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tt-row.break-row .tt-label {
+      background: #e3eaed;
+      color: #5a7078;
+    }
+
+    .tt-time {
+      font-weight: 800;
+      color: #222222;
+      white-space: nowrap;
+    }
+    .tt-row.break-row .tt-time {
+      color: #60747c;
+      font-weight: 700;
+    }
+
+    .tt-note {
+      font-size: 11px;
+      font-weight: 700;
+      color: #d95b00;
+      background: #fff4ea;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-align: right;
+      word-break: keep-all;
+    }
+    .tt-row.break-row .tt-note {
+      color: #6a7f87;
+      background: #eaeff2;
+    }
+
+    .tt-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #334952;
+    }
+
+    .tt-meta-item {
+      background: #ffffff;
+      border: 1px solid #dfeef3;
+      border-radius: 9px;
+      padding: 8px 10px;
+      word-break: keep-all;
+    }
+    .tt-meta-item.break-meta {
+      background: #f5f7f8;
+      border-style: dashed;
+      border-color: #c8d6dc;
+      color: #5b7078;
+    }
+    .tt-meta-item strong {
+      color: #1d3557;
+    }
+    .tt-meta-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: #5c7a84;
+    }
+
+    /* 운영 회차 보기 접기/펼치기 */
+    .slot-details {
+      margin-top: 8px;
+      background: #ffffff;
+      border: 1px dashed #b9d7e0;
+      border-radius: 9px;
+      padding: 7px 9px;
+    }
+    .slot-details summary {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #2a6475;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slot-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .slot-details summary::after {
+      content: '▾';
+      font-size: 12px;
+      transition: transform 0.2s ease;
+    }
+    .slot-details[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .slot-grid {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #ddecf1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+    }
+    .slot-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #2c4c57;
+      background: #f4fafc;
+      border: 1px solid #d5e8ee;
+      border-radius: 6px;
+      padding: 4px 6px;
+      text-align: center;
+    }
+    .slot-pill.slot-break {
+      grid-column: 1 / -1;
+      background: #f2f5f7;
+      border-style: dashed;
+      border-color: #c5d4da;
+      color: #6b7f87;
+      font-weight: 700;
+    }
+
+    .always-limit {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: #fef2f3;
+      color: #9e3540;
+      border: 1px solid #f0bfc5;
+      white-space: nowrap;
+    }
+    .always-limit.unlimited {
+      background: #e7f6f1;
+      color: #1d6e58;
+      border-color: #b0decf;
+    }
+
+    /* 필수 유의사항 강조 박스 */
+    .notice-callout {
+      background: linear-gradient(180deg, #fff8ef 0%, #fff4ee 100%);
+      border: 2px solid #ff9c42;
+      border-radius: 14px;
+      padding: 13px 12px;
+      box-shadow: 0 4px 12px rgba(255, 123, 0, 0.1);
+    }
+
+    .notice-callout-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #b84400;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #f5c396;
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .notice-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #3f2b20;
+      word-break: keep-all;
+    }
+    .notice-list li::before {
+      content: '✔';
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: #e65c00;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .notice-list strong {
+      color: #a63700;
+      font-weight: 800;
+    }
+    .notice-emphasis {
+      display: inline-block;
+      background: #ffe4cc;
+      color: #962f00;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .notice-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .notice-key-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #ff7b00;
+      color: #ffffff;
+    }
+    .notice-key-pill.danger {
+      background: #d9483b;
+    }
+
+    /* =========================================
+       📱 참가자 QR코드 이용방법 안내 스타일
+       ========================================= */
+    .qr-hero-alert {
+      background: linear-gradient(135deg, #1f5c6e 0%, #2b7589 100%);
+      color: #ffffff;
+      border-radius: 13px;
+      padding: 13px 13px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(31, 92, 110, 0.22);
+    }
+    .qr-hero-badge {
+      display: inline-block;
+      background: #ffe066;
+      color: #1d3557;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 9px;
+      margin-bottom: 6px;
+    }
+    .qr-hero-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+    .qr-hero-title span {
+      color: #ffe066;
+    }
+
+    .qr-steps-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .qr-step-card {
+      background: #f9fcfd;
+      border: 1.5px solid #b8dce4;
+      border-radius: 13px;
+      padding: 12px;
+    }
+    .qr-step-card.step-primary {
+      background: #fffaf3;
+      border-color: #ff9c42;
+    }
+
+    .qr-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .qr-step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 9px;
+      background: #ff7b00;
+      color: #ffffff;
+    }
+    .qr-step-card:not(.step-primary) .qr-step-badge {
+      background: #1f5c6e;
+    }
+
+    .qr-step-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: #ffe6d0;
+      color: #b84400;
+    }
+    .qr-step-card:not(.step-primary) .qr-step-tag {
+      background: #e4f2f6;
+      color: #1f5c6e;
+    }
+
+    .qr-step-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1d3557;
+      margin-bottom: 5px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .qr-step-desc {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #3b535c;
+      word-break: keep-all;
+    }
+    .qr-step-desc strong {
+      color: #1d3557;
+    }
+
+    .qr-step-warning {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: #fff1f0;
+      border: 1px solid #f5b9b4;
+      color: #b82b22;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .qr-step-arrow {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ff7b00;
+      line-height: 1;
+      margin: -1px 0;
+    }
+
+    /* 시간대별 안내데스크 위치 강조 박스 */
+    .desk-callout {
+      background: linear-gradient(180deg, #fff8ef 0%, #fff4eb 100%);
+      border: 2px solid #ff9c42;
+      border-radius: 14px;
+      padding: 13px 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(255, 123, 0, 0.1);
+    }
+
+    .desk-callout-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #f5c396;
+    }
+    .desk-callout-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #b84400;
+      word-break: keep-all;
+    }
+    .desk-change-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: #ff7b00;
+      color: #ffffff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .desk-time-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .desk-time-card {
+      background: #ffffff;
+      border: 1.5px solid #f5caa0;
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .desk-time-card.after {
+      border-color: #8cc2d1;
+      background: #f6fbfd;
+    }
+    .desk-time-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: #fff0e0;
+      color: #c95800;
+      margin-bottom: 6px;
+    }
+    .desk-time-card.after .desk-time-label {
+      background: #e2f2f7;
+      color: #1f5c6e;
+    }
+    .desk-time-loc {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1d3557;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .desk-time-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #5c7a84;
+      margin-top: 2px;
+    }
+
+    /* QR 스캔 팁 카드 */
+    .qr-tip-box {
+      background: #f2f9fb;
+      border: 1px dashed #8abec9;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .qr-tip-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1f5c6e;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .qr-tip-text {
+      font-size: 12px;
+      line-height: 1.55;
+      color: #3d5c66;
+      word-break: keep-all;
+    }
+
+    /* 모달 하단 고정 푸터 (초대장으로 돌아가기) */
+    .guide-modal-footer {
+      flex-shrink: 0;
+      padding: 9px 12px 10px;
+      background: #f4fafc;
+      border-top: 1px dashed #b8dce4;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 8px;
+    }
+
+    .guide-action-btn {
+      min-height: 42px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      word-break: keep-all;
+      transition: transform 0.12s ease;
+    }
+    .guide-action-btn:active {
+      transform: scale(0.97);
+    }
+    .guide-action-map {
+      background: #ffffff;
+      color: #235363;
+      border: 1.5px solid #9ec6d1;
+    }
+    .guide-action-close {
+      background: #ff7b00;
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 3px 8px rgba(255, 123, 0, 0.22);
+    }
+
+    /* 중소형 스마트폰 여백 최적화 */
+    @media (max-width: 390px) {
+      .card-body { padding: 18px 14px 14px; }
+      .greeting { padding: 13px 10px; }
+    }
+
+    /* 초소형 스마트폰 미세 조정 */
+    @media (max-width: 360px) {
+      body { padding: 10px; }
+      #invitation-wrapper { margin-top: 102px; }
+      #invitation-card { padding: 6px; border-width: 8px; }
+      .nurion-hanging { width: 130px; top: -98px; }
+      .cy-topbar { padding: 9px 10px; font-size: 10.5px; gap: 6px; }
+      .cy-bgm { flex-basis: 148px; font-size: 10.5px; padding: 2px 3px 2px 6px; }
+      .card-header h1 { font-size: 20px; }
+      .btn-sub-menu { font-size: 12px; padding: 10px 6px; }
+      .booth-chip { font-size: 9.5px; padding: 4px 1px; }
+      .guide-card { border-width: 5px; padding: 6px; }
+      .guide-main-tabs { padding: 8px 9px; gap: 5px; }
+      .guide-main-tab { font-size: 11.5px; padding: 7px 4px; }
+      .guide-inner { padding: 11px 11px 14px; }
+      .guide-nav-pill { font-size: 10.5px; padding: 5px 2px; }
+      .tt-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .tt-note { align-self: flex-end; }
+      .desk-time-grid { grid-template-columns: 1fr; }
+      .guide-modal-footer { padding: 8px 9px; gap: 6px; }
+      .guide-action-btn { font-size: 12px; padding: 8px 6px; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.98); }
+      50% { transform: scale(1.02); }
+    }
+
+    @keyframes bgmMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes bgmNoteBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-1.5px) rotate(-8deg); }
+      70% { transform: translateY(0.5px) rotate(6deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1단계: 편지봉투 화면 -->
+  <div id="envelope-screen" onclick="openInvitation()">
+    <div class="cy-note-badge">💌 일촌 초대장이 도착했습니다!</div>
+    <div class="envelope-wrapper" id="envelope">
+      <div class="envelope-flap"></div>
+      <div class="letter-preview">
+        <h3>INVITATION</h3>
+        <p>2026 네트워킹 파티<br>&lt;응답하라 더 누림&gt;</p>
+      </div>
+      <div class="envelope-pocket"></div>
+      <div class="wax-seal">
+        <img src="nurion_hang.png" alt="누리온 스티커">
+      </div>
+    </div>
+    <p class="tap-guide">봉투를 터치해 초대장 열기</p>
+  </div>
+
+  <!-- 2단계: 초대장 본문 래퍼 -->
+  <div id="invitation-wrapper">
+    <div id="invitation-card">
+      <!-- 상단 테두리를 잡고 있는 누리온 -->
+      <img src="nurion_hang.png" alt="누리온" class="nurion-hanging" onerror="this.style.display='none'">
+
+      <div class="cy-inner-frame">
+        <!-- 싸이월드 미니홈피 상단 바 -->
+        <div class="cy-topbar">
+          <div class="cy-today">TODAY <span>1216</span> ｜ TOTAL 2026</div>
+          <div class="cy-bgm muted" id="cy-bgm" onclick="toggleBgm()" title="배경음악 음소거 / 재생">
+            <span class="bgm-note" aria-hidden="true">🎵</span>
+            <div class="bgm-marquee">
+              <div class="bgm-marquee-track">
+                <span>응답하라 더 누림 - 누리온</span>
+                <span aria-hidden="true">응답하라 더 누림 - 누리온</span>
+              </div>
+            </div>
+            <button type="button" class="bgm-mute-btn" id="bgm-mute-btn" aria-label="배경음악 켜기" aria-pressed="true" onclick="event.stopPropagation(); toggleBgm();">
+              <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <audio id="bgm-audio" src="bgm.m4a" loop preload="metadata" playsinline></audio>
+
+        <div class="card-header">
+          <span class="badge">2026 YEAR-END NETWORKING</span>
+          <h1>네트워킹 파티<br>&lt;응답하라 더 누림&gt;</h1>
+          <p>올 한 해 더 누림 플랫폼과 함께해 주셔서 감사합니다</p>
+        </div>
+
+        <div class="card-body">
+          <div class="greeting">
+            <span class="greeting-line">안녕하세요, 광주시 청년지원센터 입니다 :)</span>
+            <div class="greeting-gap"></div>
+            <span class="greeting-line">2026년 한 해를 마무리하며,</span>
+            <span class="greeting-line">우수 활동 후기 공유와 시상식을 비롯해 다양한 체험과 이벤트가 마련된</span>
+            <span class="greeting-line">네트워킹 파티 <strong>&lt;응답하라 더 누림&gt;</strong>을 진행합니다.</span>
+            <div class="greeting-gap"></div>
+            <span class="greeting-line">올해는 작년보다 조금 더 간소하고 편안한 분위기로 준비했으며,</span>
+            <span class="greeting-line">1부 시상식과 이벤트에 이어</span>
+            <span class="greeting-line">2부에서는 다양한 프로그램 체험을 즐기실 수 있습니다.</span>
+          </div>
+
+          <!-- 파티 가이드북 & 부스 안내지도 2열 버튼 -->
+          <div class="sub-menu-grid">
+            <button type="button" class="btn-sub-menu" onclick="openGallery()">
+              <span class="icon">🎉</span>
+              <span>파티 상세 보기</span>
+            </button>
+            <button type="button" class="btn-sub-menu" onclick="openBoothMap()">
+              <span class="icon">🗺️</span>
+              <span>부스 안내 지도</span>
+            </button>
+          </div>
+
+          <!-- 행사 일정 -->
+          <div class="info-section">
+            <div class="section-title">
+              <span class="section-title-left">📅 행사 일정</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">일시</span>
+              <span class="info-value">2026. 12. 16.(수) 16:00~21:00</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">장소</span>
+              <span class="info-value">광주시 청년지원센터 더 누림 플랫폼</span>
+            </div>
+          </div>
+
+          <!-- 주요 프로그램 -->
+          <div class="info-section">
+            <div class="section-title">
+              <span class="section-title-left">✨ 주요 프로그램</span>
+            </div>
+            <div class="timeline-item">
+              <div class="time-badge">1부 (16:00~18:00) ｜ 이룸홀</div>
+              <div class="time-title">우수 활동 후기 공유 및 시상식, 이벤트</div>
+            </div>
+            <div class="timeline-item">
+              <div class="time-badge">석식 (18:00~19:30) ｜ 더 누림 플랫폼 강의실</div>
+              <div class="time-title">케이터링 만찬</div>
+            </div>
+            <div class="timeline-item">
+              <div class="time-badge">2부 (19:00~21:00) ｜ 더 누림 플랫폼 내·외부 공간</div>
+              <div class="time-title">프로그램 체험</div>
+            </div>
+          </div>
+
+          <!-- 하단 주요 안내 및 링크 버튼 -->
+          <div class="link-buttons">
+            <button type="button" class="btn-link btn-primary" onclick="openBoothGuide('booth')">
+              📋 부스별 운영시간 및 이용안내
+            </button>
+            <button type="button" class="btn-link btn-qr-accent" onclick="openBoothGuide('qr')">
+              <span>📱 참가자 QR코드 이용방법 안내</span>
+              <span class="btn-badge-must">필수 확인</span>
+            </button>
+            <a href="https://map.naver.com/p/entry/place/1239631272?placePath=%252Fhome%253Fentry%253Dplt&searchType=place&lng=127.2560895&lat=37.4174905" target="_blank" rel="noopener noreferrer" class="btn-link btn-secondary">
+              📍 오시는 길
+            </a>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          바쁘신 일정 중에도 시간 되신다면 편하게 들러 식사도 하시고 프로그램도 즐기며,<br>
+          2026년 한 해를 행복한 추억으로 채워 가셨으면 좋겠습니다.
+
+          <div class="footer-thanks">
+            <strong>감사합니다.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 초대장 레이아웃 외부 하단 센터 로고 (클릭 시 홈페이지 이동) -->
+    <div class="outside-logo-wrap" id="logo-container">
+      <a href="https://www.gj-youth.or.kr/" target="_blank" rel="noopener noreferrer" title="광주시 청년지원센터 더 누림 플랫폼 홈페이지" style="display: inline-block; transition: transform 0.15s ease;">
+        <img src="logo.png" alt="광주시 청년지원센터 더 누림 플랫폼 로고" class="center-logo" onerror="document.getElementById('logo-container').style.display='none'">
+      </a>
+    </div>
+  </div>
+
+  <!-- 3단계-A: 파티 가이드북 갤러리 팝업 모달 -->
+  <div id="gallery-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="파티 상세보기" onclick="closeModalOnBg(event, 'gallery-modal')">
+    <div class="modal-header">
+      <span class="modal-title">🎉 &lt;응답하라 더 누림&gt; 파티 상세보기</span>
+      <button type="button" class="btn-close" aria-label="닫기" onclick="closeModal('gallery-modal')">✕</button>
+    </div>
+
+    <div class="slider-container" id="touch-area">
+      <button type="button" class="nav-btn nav-prev" aria-label="이전 이미지" onclick="changeSlide(-1)">‹</button>
+      <img id="gallery-image" src="image1.jpg" alt="파티 상세보기">
+      <button type="button" class="nav-btn nav-next" aria-label="다음 이미지" onclick="changeSlide(1)">›</button>
+    </div>
+
+    <div class="modal-counter" id="slide-counter">1 / 7</div>
+    <button type="button" class="modal-return-pill" onclick="closeModal('gallery-modal')">초대장으로 돌아가기</button>
+  </div>
+
+  <!-- 3단계-B: 2026 파스텔 톤 CSS 부스 안내지도 팝업 모달 -->
+  <div id="booth-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="부스 안내 지도" onclick="closeModalOnBg(event, 'booth-modal')">
+    <div class="modal-header">
+      <span class="modal-title">🗺️ 부스 안내 지도</span>
+      <button type="button" class="btn-close" aria-label="닫기" onclick="closeModal('booth-modal')">✕</button>
+    </div>
+
+    <div class="css-map-card">
+      <!-- 범례 (부스 / 식사 / 안내데스크) -->
+      <div class="map-legend">
+        <span class="legend-item"><i class="dot dot-booth"></i>체험 부스</span>
+        <span class="legend-item"><i class="dot dot-meal"></i>식사</span>
+        <span class="legend-item"><i class="dot dot-info"></i>안내데스크</span>
+      </div>
+
+      <!-- 평면도 구조 -->
+      <div class="floor-plan">
+        <!-- 상단 행: 이룸홀 + [승강기 | 통로 | 화장실] + 우측 공간 -->
+        <div class="fp-top-row">
+          <div class="zone-irum">
+            <div class="irum-booths">
+              <div class="booth-chip" onclick="selectBooth(this, '레진 아트 워리스톤 (이룸홀)', '체험 10~15분 소요\n1인 1개 제작')">레진 아트<br>워리스톤</div>
+              <div class="booth-chip" onclick="selectBooth(this, '슈링클스 만들기 (이룸홀)', '체험 10~15분 소요\n수량 제한 없음')">슈링클스<br>만들기</div>
+            </div>
+            <div class="zone-title-pink">이룸홀</div>
+            <div class="irum-booths">
+              <div class="booth-chip" onclick="selectBooth(this, '비누솝 만들기 (이룸홀)', '체험 10~15분 소요\n1인 1~2개 제작')">비누솝<br>만들기</div>
+              <div class="booth-chip" onclick="selectBooth(this, '추억의 포켓프라 만들기 (이룸홀)', '체험 10~15분 소요\n1인 1개 (현장 조립 완성 필수)')">추억의<br>포켓프라</div>
+            </div>
+          </div>
+
+          <!-- 복도를 가운데 두고 좌측 승강기 / 우측 복도 꺾어 화장실 -->
+          <div class="zone-core-split">
+            <div class="core-left-elev">
+              <div class="elev-stack">
+                <div class="elev-unit">🛗 승강기</div>
+                <div class="elev-unit">🛗 승강기</div>
+                <div class="elev-unit">🛗 승강기</div>
+              </div>
+              <span class="exit-badge">🏃 비상구</span>
+            </div>
+
+            <div class="core-hallway"></div>
+
+            <div class="core-right-restroom">
+              <div class="restroom-box">
+                🚻<br>화장실
+              </div>
+              <span class="exit-badge">🏃 비상구</span>
+            </div>
+          </div>
+
+          <div class="zone-top-right"></div>
+        </div>
+
+        <!-- 중단~하단 행 (3열 3행 그리드) -->
+        <div class="fp-lower-grid">
+          <div class="zone-left-block"></div>
+
+          <div class="atrium-void" aria-label="개방형 중앙 공간"></div>
+
+          <div class="zone-right-upper">
+            <div class="booth-baking" onclick="selectBooth(this, '크리스마스 머핀 만들기 (코워킹1)', '1회차 19:00~19:50 (줄서기 18:50~)\n2회차 20:10~21:00 (줄서기 20:00~)')">크리스마스<br>머핀</div>
+            <div class="booth-baking" onclick="selectBooth(this, '크리스마스 화과자 만들기 (코워킹2)', '1회차 19:00~19:50 (줄서기 18:50~)\n2회차 20:10~21:00 (줄서기 20:00~)')">크리스마스<br>화과자</div>
+            <div class="right-facility-mini">
+              <span>🛗 승강기</span>
+              <span class="exit-badge">🏃 비상구</span>
+            </div>
+          </div>
+
+          <div class="bottom-booths-grid">
+            <div class="zone-meal" onclick="selectBooth(this, '케이터링 (식사)', '석식 18:00~19:30\n함께 즐기는 연말 케이터링 만찬')">케이터링</div>
+            <div class="booth-program-bottom" onclick="selectBooth(this, '청년 스냅 (미디어실)', '운영시간 18:00~21:00\n휴게시간 19:50~20:10 미운영')">청년<br>스냅</div>
+            <div class="booth-program-bottom" onclick="selectBooth(this, '청년 점괘 (다목적실)', '운영시간 19:00~21:00\n휴게시간 19:50~20:10 미운영')">청년<br>점괘</div>
+          </div>
+
+          <div class="booth-info" onclick="selectBooth(this, '안내데스크 (방명록 QR)', '방명록 QR 등록 및 현장 안내\n~18:00 이룸홀 앞 / 18:00 이후 센터 내 안내데스크')">
+            안내데스크
+          </div>
+
+          <div class="lounge-box">
+            <div class="lounge-sub">광주시 청년지원센터</div>
+            <div class="lounge-title">더 누림 플랫폼 라운지</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 부스 클릭 시 상세 안내 표시 영역 -->
+      <div class="booth-detail-box" id="booth-detail">
+        <div class="detail-name">👆 부스를 터치해 보세요!</div>
+        <div class="detail-desc">지도 위의 각 부스를 누르면<br>운영시간 및 이용안내가 표시됩니다.</div>
+      </div>
+
+      <div class="map-modal-actions">
+        <button type="button" class="map-guide-shortcut" onclick="switchModal('booth-modal', 'booth-guide-modal', 'booth')">
+          📋 부스 운영시간 안내
+        </button>
+        <button type="button" class="map-guide-shortcut qr-shortcut" onclick="switchModal('booth-modal', 'booth-guide-modal', 'qr')">
+          📱 QR코드 이용방법
+        </button>
+      </div>
+      <button type="button" class="map-return-btn" onclick="closeModal('booth-modal')">
+        초대장으로 돌아가기
+      </button>
+    </div>
+  </div>
+
+  <!-- 3단계-C: 참가자 상세 안내(부스 운영·이용안내 / QR코드 이용방법) 통합 모달 -->
+  <div id="booth-guide-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="booth-guide-title" onclick="closeModalOnBg(event, 'booth-guide-modal')">
+    <div class="modal-header">
+      <span class="modal-title" id="booth-guide-title">📋 부스별 운영시간 및 이용안내</span>
+      <button type="button" class="btn-close" aria-label="닫기" onclick="closeModal('booth-guide-modal')">✕</button>
+    </div>
+
+    <div class="guide-card">
+      <div class="guide-shell">
+        <!-- 상단 2탭 전환 바 -->
+        <div class="guide-main-tabs" role="tablist" aria-label="참가자 상세 안내 탭">
+          <button type="button" class="guide-main-tab active" id="tab-btn-booth" role="tab" aria-selected="true" aria-controls="panel-booth" onclick="switchGuideTab('booth')">
+            📋 부스 운영·이용안내
+          </button>
+          <button type="button" class="guide-main-tab qr-tab" id="tab-btn-qr" role="tab" aria-selected="false" aria-controls="panel-qr" onclick="switchGuideTab('qr')">
+            📱 QR코드 이용방법
+          </button>
+        </div>
+
+        <div class="guide-inner" id="guide-scroll-body">
+          <!-- TAB 1: 부스별 운영시간 및 이용안내 -->
+          <div class="guide-tab-panel active" id="panel-booth" role="tabpanel" aria-labelledby="tab-btn-booth">
+            <!-- 부스 탭 내 섹션 빠른 이동 -->
+            <div class="guide-quick-nav" role="navigation" aria-label="부스 안내 섹션 이동">
+              <button type="button" class="guide-nav-pill active" onclick="scrollGuideSection('guide-sec-irum', this)">이룸홀</button>
+              <button type="button" class="guide-nav-pill" onclick="scrollGuideSection('guide-sec-coworking', this)">코워킹 1·2</button>
+              <button type="button" class="guide-nav-pill" onclick="scrollGuideSection('guide-sec-center', this)">센터 내부</button>
+              <button type="button" class="guide-nav-pill" onclick="scrollGuideSection('guide-sec-notice', this)">유의사항</button>
+            </div>
+
+            <!-- 1) 이룸홀 -->
+            <section class="guide-section" id="guide-sec-irum">
+              <div class="guide-section-head">
+                <h3 class="guide-section-title">📍 이룸홀</h3>
+              </div>
+
+              <div class="booth-acc-list">
+                <details class="booth-acc-item">
+                  <summary class="booth-acc-summary">
+                    <span class="booth-acc-name">비누솝 만들기</span>
+                    <span class="booth-acc-arrow" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="booth-acc-body">
+                    <div class="booth-kv-list">
+                      <div class="booth-kv-row">
+                        <span class="booth-kv-key">소요시간</span>
+                        <span class="booth-kv-val">체험 10~15분 소요</span>
+                      </div>
+                      <div class="booth-kv-row">
+                        <span class="booth-kv-key">제작 수량</span>
+                        <span class="always-limit">1인 1~2개</span>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="booth-acc-item">
+                  <summary class="booth-acc-summary">
+                    <span class="booth-acc-name">레진 아트 워리스톤</span>
+                    <span class="booth-acc-arrow" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="booth-acc-body">
+                    <div class="booth-kv-list">
+                      <div class="booth-kv-row">
+                        <span class="booth-kv-key">소요시간</span>
+                        <span class="booth-kv-val">체험 10~15분 소요</span>
+                      </div>
+                      <div class="booth-kv-row">
+                        <span class="booth-kv-key">제작 수량</span>
+                        <span class="always-limit">1인 1개</span>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="booth-acc-item">
+                  <summary class="booth-acc-summary">
+                    <span class="booth-acc-name">추억의 포켓프라 만들기</span>
+                    <span class="booth-acc-arrow" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="booth-acc-body">
+                    <div class="booth-kv-list">
+                      <div class="booth-kv-row">
+                        <span class="booth-kv-key">소요시간</span>
+                        <span class="booth-kv-val">체험 10~15분 소요</span>
+                      </div>
+                      <div class="booth-kv-row">
+                        <span class="booth-kv-key">제작 수량</span>
+                        <span class="always-limit">1인 1개</span>
+                      </div>
+                    </div>
+                    <div class="booth-inline-warn">
+                      ⚠️ 반드시 현장에서 직접 조립·완성한 후 가져가야 하며,<br>
+                      키트만 수령하여 귀가(미조립 반출)하는 것은 불가합니다.
+                    </div>
+                  </div>
+                </details>
+
+                <details class="booth-acc-item">
+                  <summary class="booth-acc-summary">
+                    <span class="booth-acc-name">슈링클스 만들기</span>
+                    <span class="booth-acc-arrow" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="booth-acc-body">
+                    <div class="booth-kv-list">
+                      <div class="booth-kv-row">
+                        <span class="booth-kv-key">소요시간</span>
+                        <span class="booth-kv-val">체험 10~15분 소요</span>
+                      </div>
+                      <div class="booth-kv-row">
+                        <span class="booth-kv-key">제작 수량</span>
+                        <span class="always-limit unlimited">수량 제한 없음</span>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </section>
+
+            <!-- 2) 코워킹 1·2 -->
+            <section class="guide-section" id="guide-sec-coworking">
+              <div class="guide-section-head">
+                <h3 class="guide-section-title">📍 코워킹 1·2</h3>
+              </div>
+
+              <div class="booth-acc-list">
+                <details class="booth-acc-item">
+                  <summary class="booth-acc-summary">
+                    <span class="booth-acc-name">크리스마스 머핀 만들기 <span class="booth-acc-loc">(코워킹1)</span></span>
+                    <span class="booth-acc-arrow" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="booth-acc-body">
+                    <div class="tt-rows">
+                      <div class="tt-row">
+                        <div class="tt-row-left">
+                          <span class="tt-label">1회차</span>
+                          <span class="tt-time">19:00 ~ 19:50</span>
+                        </div>
+                        <span class="tt-note">현장 줄서기 18:50부터</span>
+                      </div>
+                      <div class="tt-row break-row">
+                        <div class="tt-row-left">
+                          <span class="tt-label">휴게시간</span>
+                          <span class="tt-time">19:50 ~ 20:10</span>
+                        </div>
+                        <span class="tt-note">미운영</span>
+                      </div>
+                      <div class="tt-row">
+                        <div class="tt-row-left">
+                          <span class="tt-label">2회차</span>
+                          <span class="tt-time">20:10 ~ 21:00</span>
+                        </div>
+                        <span class="tt-note">현장 줄서기 20:00부터</span>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="booth-acc-item">
+                  <summary class="booth-acc-summary">
+                    <span class="booth-acc-name">크리스마스 화과자 만들기 <span class="booth-acc-loc">(코워킹2)</span></span>
+                    <span class="booth-acc-arrow" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="booth-acc-body">
+                    <div class="tt-rows">
+                      <div class="tt-row">
+                        <div class="tt-row-left">
+                          <span class="tt-label">1회차</span>
+                          <span class="tt-time">19:00 ~ 19:50</span>
+                        </div>
+                        <span class="tt-note">현장 줄서기 18:50부터</span>
+                      </div>
+                      <div class="tt-row break-row">
+                        <div class="tt-row-left">
+                          <span class="tt-label">휴게시간</span>
+                          <span class="tt-time">19:50 ~ 20:10</span>
+                        </div>
+                        <span class="tt-note">미운영</span>
+                      </div>
+                      <div class="tt-row">
+                        <div class="tt-row-left">
+                          <span class="tt-label">2회차</span>
+                          <span class="tt-time">20:10 ~ 21:00</span>
+                        </div>
+                        <span class="tt-note">현장 줄서기 20:00부터</span>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </section>
+
+            <!-- 3) 센터 내부 -->
+            <section class="guide-section" id="guide-sec-center">
+              <div class="guide-section-head">
+                <h3 class="guide-section-title">📍 센터 내부</h3>
+              </div>
+
+              <div class="booth-acc-list">
+                <details class="booth-acc-item">
+                  <summary class="booth-acc-summary">
+                    <span class="booth-acc-name">청년 스냅 <span class="booth-acc-loc">(미디어실)</span></span>
+                    <span class="booth-acc-arrow" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="booth-acc-body">
+                    <div class="tt-meta-list">
+                      <div class="tt-meta-item">
+                        <strong>운영시간:</strong> 18:00 ~ 21:00
+                        <span class="tt-meta-sub">1회차 18:00~18:10 ~ 마지막 회차 20:50~21:00</span>
+                      </div>
+                      <div class="tt-meta-item break-meta">
+                        <strong>휴게시간:</strong> 19:50 ~ 20:10 (해당 시간 미운영)
+                      </div>
+                    </div>
+                    <details class="slot-details">
+                      <summary>운영 회차 보기</summary>
+                      <div class="slot-grid">
+                        <span class="slot-pill">1회차 · 18:00~18:10</span>
+                        <span class="slot-pill">2회차 · 18:10~18:20</span>
+                        <span class="slot-pill">3회차 · 18:20~18:30</span>
+                        <span class="slot-pill">4회차 · 18:30~18:40</span>
+                        <span class="slot-pill">5회차 · 18:40~18:50</span>
+                        <span class="slot-pill">6회차 · 18:50~19:00</span>
+                        <span class="slot-pill">7회차 · 19:00~19:10</span>
+                        <span class="slot-pill">8회차 · 19:10~19:20</span>
+                        <span class="slot-pill">9회차 · 19:20~19:30</span>
+                        <span class="slot-pill">10회차 · 19:30~19:40</span>
+                        <span class="slot-pill">11회차 · 19:40~19:50</span>
+                        <span class="slot-pill slot-break">☕ 휴게시간 · 19:50~20:10 (미운영)</span>
+                        <span class="slot-pill">12회차 · 20:10~20:20</span>
+                        <span class="slot-pill">13회차 · 20:20~20:30</span>
+                        <span class="slot-pill">14회차 · 20:30~20:40</span>
+                        <span class="slot-pill">15회차 · 20:40~20:50</span>
+                        <span class="slot-pill">16회차 · 20:50~21:00</span>
+                      </div>
+                    </details>
+                  </div>
+                </details>
+
+                <details class="booth-acc-item">
+                  <summary class="booth-acc-summary">
+                    <span class="booth-acc-name">청년 점괘 <span class="booth-acc-loc">(다목적실)</span></span>
+                    <span class="booth-acc-arrow" aria-hidden="true">▾</span>
+                  </summary>
+                  <div class="booth-acc-body">
+                    <div class="tt-meta-list">
+                      <div class="tt-meta-item">
+                        <strong>운영시간:</strong> 19:00 ~ 21:00
+                        <span class="tt-meta-sub">1회차 19:00~19:10 ~ 마지막 회차 20:50~21:00</span>
+                      </div>
+                      <div class="tt-meta-item break-meta">
+                        <strong>휴게시간:</strong> 19:50 ~ 20:10 (해당 시간 미운영)
+                      </div>
+                    </div>
+                    <details class="slot-details">
+                      <summary>운영 회차 보기</summary>
+                      <div class="slot-grid">
+                        <span class="slot-pill">1회차 · 19:00~19:10</span>
+                        <span class="slot-pill">2회차 · 19:10~19:20</span>
+                        <span class="slot-pill">3회차 · 19:20~19:30</span>
+                        <span class="slot-pill">4회차 · 19:30~19:40</span>
+                        <span class="slot-pill">5회차 · 19:40~19:50</span>
+                        <span class="slot-pill slot-break">☕ 휴게시간 · 19:50~20:10 (미운영)</span>
+                        <span class="slot-pill">6회차 · 20:10~20:20</span>
+                        <span class="slot-pill">7회차 · 20:20~20:30</span>
+                        <span class="slot-pill">8회차 · 20:30~20:40</span>
+                        <span class="slot-pill">9회차 · 20:40~20:50</span>
+                        <span class="slot-pill">10회차 · 20:50~21:00</span>
+                      </div>
+                    </details>
+                  </div>
+                </details>
+              </div>
+            </section>
+
+            <!-- 4) 필수 유의사항 및 특이사항 -->
+            <section class="guide-section" id="guide-sec-notice">
+              <div class="notice-callout">
+                <div class="notice-callout-head">
+                  <span aria-hidden="true">⚠️</span>
+                  <span>필수 유의사항 및 특이사항</span>
+                </div>
+                <div class="notice-pill-row">
+                  <span class="notice-key-pill danger">대리 줄서기 불가</span>
+                  <span class="notice-key-pill">포켓프라 현장 조립 필수</span>
+                  <span class="notice-key-pill">현장 줄서기 운영</span>
+                </div>
+                <ul class="notice-list">
+                  <li>
+                    <strong>현장 줄서기 운영</strong><br>
+                    모든 부스는 사전 예약 없이<br>
+                    현장에서 직접 줄을 서서 참여합니다.<br>
+                    (머핀·화과자 부스는 각 회차 시작 10분 전부터 줄서기 가능)
+                  </li>
+                  <li>
+                    <strong>대리 줄서기 불가</strong><br>
+                    타인을 위한 대신 줄서기는 엄격히 제한됩니다.<br>
+                    <span class="notice-emphasis">본인 직접 대기 필수</span>
+                  </li>
+                  <li>
+                    <strong>추억의 포켓프라 만들기 특이사항</strong><br>
+                    반드시 <span class="notice-emphasis">현장에서 직접 조립·완성한 후 가져가야 하며</span>,<br>
+                    조립하지 않고 키트만 수령하여 귀가하는(미조립 반출) 것은 불가합니다.
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+
+          <!-- TAB 2: 참가자 QR코드 이용방법 안내 -->
+          <div class="guide-tab-panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-btn-qr">
+            <!-- 핵심 강조 배너 -->
+            <div class="qr-hero-alert">
+              <span class="qr-hero-badge">필수 확인</span>
+              <div class="qr-hero-title">
+                <span>방명록을 먼저 작성</span>해야<br>각 부스 QR코드 인증이 가능합니다!
+              </div>
+            </div>
+
+            <!-- 핵심 이용 순서 (STEP 1 -> STEP 2) -->
+            <div class="guide-section-head">
+              <h3 class="guide-section-title">📌 핵심 이용 순서</h3>
+              <span class="guide-section-sub">STEP 1 → STEP 2</span>
+            </div>
+
+            <div class="qr-steps-wrap">
+              <div class="qr-step-card step-primary">
+                <div class="qr-step-head">
+                  <span class="qr-step-badge">STEP 1</span>
+                  <span class="qr-step-tag">입장 시 필수</span>
+                </div>
+                <div class="qr-step-title">입장 시 방명록 QR 먼저 작성 (필수)</div>
+                <p class="qr-step-desc">
+                  행사장에 도착하면 가장 먼저<br>
+                  안내데스크에 비치된 <strong>방명록 QR코드</strong>를 스캔해<br>
+                  방명록을 작성해 주세요.
+                </p>
+              </div>
+
+              <div class="qr-step-arrow" aria-hidden="true">▼</div>
+
+              <div class="qr-step-card">
+                <div class="qr-step-head">
+                  <span class="qr-step-badge">STEP 2</span>
+                  <span class="qr-step-tag">방명록 완료 후</span>
+                </div>
+                <div class="qr-step-title">각 프로그램(부스) QR코드 인증</div>
+                <p class="qr-step-desc">
+                  <strong>방명록 작성을 완료한 참가자에 한해</strong><br>
+                  이후 각 부스 및 프로그램의 참가 QR코드를 찍고<br>
+                  체험에 참여할 수 있습니다.
+                </p>
+                <div class="qr-step-warning">
+                  ⚠️ 방명록 미작성 시<br>부스 QR코드 인증 및 참여가 불가합니다.
+                </div>
+              </div>
+            </div>
+
+            <!-- 시간대별 방명록 안내데스크 위치 안내 -->
+            <div class="desk-callout">
+              <div class="desk-callout-head">
+                <span class="desk-callout-title">📍 시간대별 방명록 안내데스크</span>
+                <span class="desk-change-badge">18:00 위치 변경</span>
+              </div>
+              <div class="desk-time-grid">
+                <div class="desk-time-card">
+                  <span class="desk-time-label">~ 18:00 까지</span>
+                  <div class="desk-time-loc">이룸홀 앞</div>
+                  <div class="desk-time-sub">안내데스크</div>
+                </div>
+                <div class="desk-time-card after">
+                  <span class="desk-time-label">18:00 이후 ~</span>
+                  <div class="desk-time-loc">센터 내</div>
+                  <div class="desk-time-sub">안내데스크</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- QR코드 스캔 방법 팁 -->
+            <div class="qr-tip-box">
+              <div class="qr-tip-title">
+                <span aria-hidden="true">💡</span>
+                <span>QR코드 스캔 방법 Tip</span>
+              </div>
+              <p class="qr-tip-text">
+                스마트폰 <strong>기본 카메라 앱</strong>을 켜고 QR코드를 비춘 뒤<br>
+                화면에 뜨는 링크를 터치하면 바로 접속됩니다.<br>
+                (기본 카메라 인식이 어려운 경우<br>
+                <strong>카카오톡 QR스캐너</strong> 이용 또는 현장 스태프에게 문의해 주세요!)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 모달 하단 고정 바 (초대장으로 돌아가기) -->
+        <div class="guide-modal-footer">
+          <button type="button" class="guide-action-btn guide-action-map" onclick="switchModal('booth-guide-modal', 'booth-modal')">
+            🗺️ 부스 지도 보기
+          </button>
+          <button type="button" class="guide-action-btn guide-action-close" onclick="closeModal('booth-guide-modal')">
+            초대장으로 돌아가기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 0. BGM 재생 및 음소거 제어 (잔잔한 볼륨 + 마퀴 연동)
+    const BGM_TARGET_VOLUME = 0.22;
+    const bgmAudio = document.getElementById('bgm-audio');
+    const cyBgmEl = document.getElementById('cy-bgm');
+    const bgmMuteBtn = document.getElementById('bgm-mute-btn');
+    let isInvitationOpened = false;
+    let isUserMuted = false;
+    let wasPlayingBeforeHide = false;
+    let fadeTimer = null;
+
+    function clearFadeTimer() {
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+    }
+
+    function updateBgmUI(isPlaying) {
+      if (isPlaying) {
+        cyBgmEl.classList.add('playing');
+        cyBgmEl.classList.remove('muted');
+        bgmMuteBtn.setAttribute('aria-label', '배경음악 음소거');
+        bgmMuteBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        cyBgmEl.classList.remove('playing');
+        cyBgmEl.classList.add('muted');
+        bgmMuteBtn.setAttribute('aria-label', '배경음악 켜기');
+        bgmMuteBtn.setAttribute('aria-pressed', 'true');
+      }
+    }
+
+    function fadeInBgm() {
+      clearFadeTimer();
+      let currentVol = 0.02;
+      bgmAudio.volume = currentVol;
+      fadeTimer = setInterval(() => {
+        if (bgmAudio.paused || bgmAudio.muted) {
+          clearFadeTimer();
+          return;
+        }
+        currentVol = Math.min(BGM_TARGET_VOLUME, currentVol + 0.02);
+        bgmAudio.volume = currentVol;
+        if (currentVol >= BGM_TARGET_VOLUME) {
+          clearFadeTimer();
+        }
+      }, 80);
+    }
+
+    function startBgm(withFade = true) {
+      bgmAudio.muted = false;
+      bgmAudio.volume = withFade ? 0.02 : BGM_TARGET_VOLUME;
+
+      const playPromise = bgmAudio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          if (isUserMuted || bgmAudio.paused) {
+            bgmAudio.pause();
+            updateBgmUI(false);
+            return;
+          }
+          updateBgmUI(true);
+          if (withFade) {
+            fadeInBgm();
+          }
+        }).catch(() => {
+          updateBgmUI(false);
+        });
+      }
+    }
+
+    function toggleBgm() {
+      if (!bgmAudio.paused && !bgmAudio.muted) {
+        isUserMuted = true;
+        clearFadeTimer();
+        bgmAudio.muted = true;
+        bgmAudio.pause();
+        updateBgmUI(false);
+      } else {
+        isUserMuted = false;
+        startBgm(false);
+      }
+    }
+
+    bgmAudio.addEventListener('playing', () => {
+      if (!bgmAudio.muted) updateBgmUI(true);
+    });
+    bgmAudio.addEventListener('pause', () => {
+      updateBgmUI(false);
+    });
+
+    // 다른 앱 전환 / 화면 잠금 시 자동 일시정지, 복귀 시 재개
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        wasPlayingBeforeHide = !bgmAudio.paused && !bgmAudio.muted;
+        if (wasPlayingBeforeHide) {
+          clearFadeTimer();
+          bgmAudio.pause();
+        }
+      } else if (wasPlayingBeforeHide && !isUserMuted) {
+        wasPlayingBeforeHide = false;
+        startBgm(false);
+      }
+    });
+
+    // 1. 편지봉투 열기 로직
+    function openInvitation() {
+      if (isInvitationOpened) return;
+      isInvitationOpened = true;
+
+      if (!isUserMuted) {
+        startBgm(true);
+      }
+
+      const envelope = document.getElementById('envelope');
+      const envelopeScreen = document.getElementById('envelope-screen');
+      const wrapper = document.getElementById('invitation-wrapper');
+
+      envelope.classList.add('open');
+
+      setTimeout(() => {
+        envelopeScreen.style.opacity = '0';
+        envelopeScreen.style.transform = 'scale(0.95)';
+      }, 900);
+
+      setTimeout(() => {
+        envelopeScreen.style.display = 'none';
+        wrapper.style.display = 'block';
+        fitGreetingText();
+        window.scrollTo(0, 0);
+        setTimeout(() => {
+          wrapper.classList.add('show');
+        }, 50);
+      }, 1400);
+    }
+
+    // 인사말 각 줄이 줄바꿈 없이 한 줄에 맞도록 폰트 크기 자동 조절
+    function fitGreetingText() {
+      const greeting = document.querySelector('.greeting');
+      if (!greeting) return;
+
+      const lines = greeting.querySelectorAll('.greeting-line');
+      if (!lines.length || lines[0].clientWidth <= 0) return;
+
+      greeting.classList.remove('allow-wrap');
+      let fontSize = 13.5;
+      const minSize = 8.5;
+      greeting.style.fontSize = fontSize + 'px';
+
+      let maxRatio = 1;
+      lines.forEach(line => {
+        if (line.scrollWidth > line.clientWidth) {
+          maxRatio = Math.max(maxRatio, line.scrollWidth / line.clientWidth);
+        }
+      });
+
+      if (maxRatio > 1) {
+        fontSize = Math.max(minSize, Math.floor((fontSize / maxRatio) * 10) / 10);
+        greeting.style.fontSize = fontSize + 'px';
+
+        for (let i = 0; i < 15; i++) {
+          let overflow = false;
+          lines.forEach(line => {
+            if (line.scrollWidth > line.clientWidth) overflow = true;
+          });
+          if (!overflow || fontSize <= minSize) break;
+          fontSize = Math.round((fontSize - 0.1) * 10) / 10;
+          greeting.style.fontSize = fontSize + 'px';
+        }
+
+        let stillOverflow = false;
+        lines.forEach(line => {
+          if (line.scrollWidth > line.clientWidth) stillOverflow = true;
+        });
+        if (stillOverflow) {
+          greeting.classList.add('allow-wrap');
+        }
+      }
+    }
+
+    window.addEventListener('resize', fitGreetingText);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitGreetingText);
+    }
+
+    // 2. 파티 가이드북 갤러리 & 모달 제어
+    const cardImages = [
+      'image1.jpg',
+      'image2.jpg',
+      'image3.jpg',
+      'image4.jpg',
+      'image5.jpg',
+      'image6.jpg',
+      'image7.jpg'
+    ];
+    let currentIndex = 0;
+
+    function openGallery() {
+      currentIndex = 0;
+      updateSlide();
+      openModal('gallery-modal');
+    }
+
+    function openBoothMap() {
+      openModal('booth-modal');
+    }
+
+    function openBoothGuide(initialTab = 'booth') {
+      switchGuideTab(initialTab);
+      openModal('booth-guide-modal');
+    }
+
+    function switchGuideTab(tabName) {
+      const isQr = tabName === 'qr';
+      const titleEl = document.getElementById('booth-guide-title');
+      const boothTabBtn = document.getElementById('tab-btn-booth');
+      const qrTabBtn = document.getElementById('tab-btn-qr');
+      const boothPanel = document.getElementById('panel-booth');
+      const qrPanel = document.getElementById('panel-qr');
+      const scrollBody = document.getElementById('guide-scroll-body');
+
+      if (titleEl) {
+        titleEl.textContent = isQr
+          ? '📱 참가자 QR코드 이용방법 안내'
+          : '📋 부스별 운영시간 및 이용안내';
+      }
+
+      if (boothTabBtn && qrTabBtn) {
+        boothTabBtn.classList.toggle('active', !isQr);
+        boothTabBtn.setAttribute('aria-selected', String(!isQr));
+        qrTabBtn.classList.toggle('active', isQr);
+        qrTabBtn.setAttribute('aria-selected', String(isQr));
+      }
+
+      if (boothPanel && qrPanel) {
+        boothPanel.classList.toggle('active', !isQr);
+        qrPanel.classList.toggle('active', isQr);
+      }
+
+      if (scrollBody) {
+        scrollBody.scrollTop = 0;
+      }
+
+      if (!isQr) {
+        document.querySelectorAll('.guide-nav-pill').forEach((pill, idx) => {
+          pill.classList.toggle('active', idx === 0);
+        });
+      }
+    }
+
+    function switchModal(fromId, toId, guideTab = 'booth') {
+      closeModal(fromId);
+      setTimeout(() => {
+        if (toId === 'booth-guide-modal') {
+          openBoothGuide(guideTab);
+        } else {
+          openModal(toId);
+        }
+      }, 220);
+    }
+
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => modal.classList.add('active'), 10);
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.remove('active');
+      setTimeout(() => {
+        modal.style.display = 'none';
+        if (!document.querySelector('.modal-overlay.active')) {
+          document.body.style.overflow = '';
+        }
+      }, 300);
+    }
+
+    function closeModalOnBg(e, modalId) {
+      if (e.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const activeModal = document.querySelector('.modal-overlay.active');
+        if (activeModal) closeModal(activeModal.id);
+      }
+    });
+
+    function changeSlide(step) {
+      currentIndex = (currentIndex + step + cardImages.length) % cardImages.length;
+      updateSlide();
+    }
+
+    function updateSlide() {
+      const imgEl = document.getElementById('gallery-image');
+      const counterEl = document.getElementById('slide-counter');
+      imgEl.src = cardImages[currentIndex];
+      counterEl.textContent = `${currentIndex + 1} / ${cardImages.length}`;
+    }
+
+    // 3. CSS 부스 안내지도 클릭 인터랙션
+    function selectBooth(element, title, desc) {
+      document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+      element.classList.add('selected');
+
+      const detailBox = document.getElementById('booth-detail');
+      detailBox.innerHTML = '';
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'detail-name';
+      nameEl.textContent = `✨ ${title}`;
+
+      const descEl = document.createElement('div');
+      descEl.className = 'detail-desc';
+      descEl.textContent = desc;
+
+      detailBox.appendChild(nameEl);
+      detailBox.appendChild(descEl);
+    }
+
+    // 4. 부스 상세 안내 모달 내 섹션 빠른 이동 및 스크롤 연동
+    function scrollGuideSection(sectionId, btnEl) {
+      const target = document.getElementById(sectionId);
+      const container = document.getElementById('guide-scroll-body');
+      if (target && container) {
+        container.scrollTo({
+          top: Math.max(0, target.offsetTop - 52),
+          behavior: 'smooth'
+        });
+      }
+      document.querySelectorAll('.guide-nav-pill').forEach(pill => {
+        pill.classList.toggle('active', pill === btnEl);
+      });
+    }
+
+    const guideScrollBody = document.getElementById('guide-scroll-body');
+    if (guideScrollBody) {
+      const guideSectionIds = ['guide-sec-irum', 'guide-sec-coworking', 'guide-sec-center', 'guide-sec-notice'];
+      guideScrollBody.addEventListener('scroll', () => {
+        const boothPanel = document.getElementById('panel-booth');
+        if (!boothPanel || !boothPanel.classList.contains('active')) return;
+        const scrollTop = guideScrollBody.scrollTop + 70;
+        let activeIdx = 0;
+        guideSectionIds.forEach((id, idx) => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollTop) {
+            activeIdx = idx;
+          }
+        });
+        document.querySelectorAll('.guide-nav-pill').forEach((pill, idx) => {
+          pill.classList.toggle('active', idx === activeIdx);
+        });
+      }, { passive: true });
+    }
+
+    // 모바일 손가락 좌우 스와이프 지원
+    let touchStartX = 0;
+    const touchArea = document.getElementById('touch-area');
+
+    touchArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    touchArea.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      if (touchStartX - touchEndX > 40) {
+        changeSlide(1);
+      } else if (touchEndX - touchStartX > 40) {
+        changeSlide(-1);
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
